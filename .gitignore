@@ -1,0 +1,27 @@
+# Credentials — never commit these
+*.json.key
+service-account*.json
+client_secret*.json
+sa.json
+token.json
+.env
+
+# Audit output
+audit_data.json
+*-report.html
+seo-audit-*.html
+!examples/*.json
+!examples/*.html
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

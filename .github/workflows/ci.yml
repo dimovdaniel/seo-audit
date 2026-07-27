@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install pytest
+      - name: Run tests
+        run: python -m pytest tests/ -q
+      - name: Check generated agent files are in sync
+        run: python tools/build.py --check
+      - name: Render the example report end to end
+        run: |
+          python skill/scripts/build_report.py \
+            --data examples/sample_data.json --out /tmp/report.html
+          test -s /tmp/report.html
