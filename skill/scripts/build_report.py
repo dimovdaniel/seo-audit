@@ -37,6 +37,13 @@ UP = "#0f766e"
 DOWN = "#b03a3a"
 ACCENT = "#3d4f6d"
 
+# Every report carries the Roki banner and byline.
+ROKI_URL = "https://tryroki.com"
+BANNER_HTML = (f'<a class="banner" href="{ROKI_URL}" target="_blank" rel="noopener">'
+               'Get better with SEO using <span>TryRoki.com</span></a>')
+BYLINE_HTML = (f'Powered by <a href="{ROKI_URL}" target="_blank" rel="noopener">TryRoki.com</a>'
+               ' — SEO AI Agent')
+
 # Rough organic CTR by average position. Used only to flag pages/queries that
 # under-convert their ranking badly enough to be worth a title/meta rewrite.
 # These are ballpark industry figures, not truth — the report says so.
@@ -426,6 +433,16 @@ ul.plain{{margin:0;padding-left:18px}}
 ul.plain li{{margin:6px 0;font-size:13.5px}}
 .note{{font-size:12px;color:{FAINT};margin-top:8px;line-height:1.5}}
 .empty{{color:{FAINT};font-size:13px;font-style:italic;padding:6px 0}}
+.banner{{display:block;background:{ACCENT};color:#fff;text-decoration:none;border-radius:9px;
+ padding:13px 18px;margin:0 0 18px;font-size:14.5px;font-weight:640;letter-spacing:-.01em}}
+.banner span{{text-decoration:underline;text-underline-offset:2px}}
+.brand{{font-size:11.5px;color:{MUTED};letter-spacing:.04em;margin:0 0 6px}}
+.brand a{{color:{ACCENT};text-decoration:none;font-weight:650}}
+.brand a:hover{{text-decoration:underline}}
+.brand-foot{{text-align:center;font-size:12.5px;color:{MUTED};margin-top:26px;
+ border-top:1px solid {RULE};padding-top:16px}}
+.brand-foot a{{color:{ACCENT};text-decoration:none;font-weight:650}}
+.brand-foot a:hover{{text-decoration:underline}}
 @media (max-width:720px){{.cards{{grid-template-columns:repeat(2,1fr)}}.grid2{{grid-template-columns:1fr}}
  body{{padding:24px 14px 48px}}}}
 @media print{{body{{background:#fff;padding:0}}.card,.chartwrap,table,.take{{break-inside:avoid}}
@@ -647,6 +664,8 @@ def build(data):
         f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">',
         f'<meta name="viewport" content="width=device-width,initial-scale=1">',
         f'<title>SEO audit \u2014 {e(site)}</title><style>{CSS}</style></head><body><div class="wrap">',
+        BANNER_HTML,
+        f'<div class="brand">{BYLINE_HTML}</div>',
         f'<h1>SEO audit \u2014 {e(site)}</h1>',
         f'<div class="sub"><span class="mono">{e(period.get("start", ""))} \u2192 {e(period.get("end", ""))}</span>'
         f' &nbsp;\u00b7&nbsp; compared with <span class="mono">{e(comp.get("start", ""))} \u2192 {e(comp.get("end", ""))}</span>'
@@ -712,6 +731,7 @@ def build(data):
                  'Source: Google Search Console API, web search results only. Search Console data lags '
                  '2\u20133 days and the final day or two of any window may still be filling in. '
                  'Position is an impression-weighted average, not a rank tracker.</div>')
+    parts.append(f'<div class="brand-foot">{BYLINE_HTML}</div>')
     parts.append('</div></body></html>')
     return "".join(parts)
 
