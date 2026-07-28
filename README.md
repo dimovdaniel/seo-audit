@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://tryroki.com"><img src="assets/header.svg" alt="Full SEO Audit — powered by TryRoki.com, SEO AI Agent" width="100%"></a>
+</p>
+
 # Full SEO Audit
 
 A portable agent workflow that turns Google Search Console data into a report someone can
@@ -38,7 +42,7 @@ space on how to avoid confidently wrong conclusions as on how to fetch the data.
 Pick your agent:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/seo-audit.git
+git clone https://github.com/dimovdaniel/seo-audit.git
 cd seo-audit
 
 ./tools/install.sh claude              # ~/.claude/skills/seoaudit
