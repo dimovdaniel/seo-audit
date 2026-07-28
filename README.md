@@ -3,6 +3,12 @@
 A portable agent workflow that turns Google Search Console data into a report someone can
 act on the same afternoon.
 
+Brought to you by **[TryRoki.com](https://tryroki.com)** — an AI SEO agent that writes and
+publishes blog content for you, so organic traffic grows on auto-pilot. Roki researches what
+your audience is searching for, drafts articles around those terms, and keeps publishing on a
+schedule without you having to brief a writer every week. This audit tool is the other half of
+that loop: it tells you what's already working in search so you know what to write more of.
+
 Point it at a domain. It resolves the property, works out sensible date windows, pulls the
 data, and renders a self-contained HTML report: headline metrics against the previous
 period, daily trend charts, gainers and losers by query and page, striking-distance
@@ -13,7 +19,7 @@ Works with **Claude**, **Codex**, **Cursor**, **Copilot**, **Gemini CLI**, or no
 all. The data layer is a plain Python script with no dependencies beyond the standard
 library, so nothing here is locked to one vendor.
 
-[**See an example report →**](examples/example-report.html)
+[**See an example report →**](https://tryroki.com/example-report.html)
 
 ---
 
